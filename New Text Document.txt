@@ -1,0 +1,26 @@
+ tum **Windows cmd.exe** use kar rahe ho, aur `sleep` aur `&` (background) Linux/Mac wale commands hain, Windows cmd mein nahi chaltay. Windows ka apna tareeqa hai.
+
+Chunke Claude CLI already open ho chuka hai, ek kaam karo: **naya Command Prompt window khol** kar (Claude wala window band mat karo), usi `watch-loop-test` folder mein jao aur yeh command chalao:
+
+```
+start /b cmd /c "timeout /t 120 >nul && echo done > result.txt"
+```
+
+### Roman Urdu mein: yeh command kya karta hai
+
+- **`start /b`** — Windows ka tareeqa hai kisi command ko **background** mein chalane ka (Linux ke `&` jaisa kaam karta hai)
+- **`cmd /c "..."`** — ek naya chota cmd session khol kar andar wala command chalata hai, phir khud band ho jata hai
+- **`timeout /t 120 >nul`** — yeh Windows ka "sleep" hai — 120 second (2 minute) wait karta hai, `>nul` iska matlab hai ke koi countdown message screen pe show nahi hoga
+- **`&& echo done > result.txt`** — 120 second baad, `result.txt` naam ki file bana kar usme "done" likh deta hai
+
+Matlab yeh bilkul wahi kaam karega jo `(sleep 120 && echo 'done' > result.txt) &` Linux mein karta — sirf Windows ki apni language mein.
+
+---
+
+Yeh chalane ke baad, **Claude wale window** mein wapas jao aur wahi prompt do jo pehle diya tha:
+
+```
+/loop every 1 minute check if a file named result.txt exists in this folder. If it exists, tell me "the task finished" and then stop this loop. If it does not exist yet, just wait for the next check.
+```
+
+Batao kya hota hai!
